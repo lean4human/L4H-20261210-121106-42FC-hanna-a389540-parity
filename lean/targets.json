@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121106-42FC-hanna-a389540-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the generating series $A(x)$ specified below, let $a(n)=[x^n]A(x)$. Is it true that for every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$?",
+          "title": "Hanna’s parity conjecture for OEIS A389540",
+          "value": "The conjecture identifies the exact support of the generating series after reduction modulo 2."
+        },
+        "zh": {
+          "statement": "对下文给出的生成级数 $A(x)$，令 $a(n)=[x^n]A(x)$。对每个正整数 $n$，$a(n)$ 是奇数是否当且仅当 $n=2^k$ 对某个整数 $k\\ge 0$ 成立？",
+          "title": "Hanna 关于 OEIS A389540 系数奇偶性的猜想",
+          "value": "这条猜想刻画生成级数在模 2 化简后所有非零系数的下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A389540, COMMENTS, second paragraph, “Conjecture: a(n) is odd iff n = 2^k for k >= 0.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for the conjecture in OEIS A389540. TrureTuring’s fixed Lean development identifies the normalized integer series and proves the parity equivalence at every positive index.",
+        "revision": "c4cdeeeae3fa4389c30dd639f2ad9dee1a8241ea",
+        "sha256": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62"
+      },
+      "state": "preparing",
+      "target_digest": "1e9f489dc3974492305d4b12e81ce7b04fad4593db3d3e19c08f02e65fda58a0"
+    }
+  }
 }
