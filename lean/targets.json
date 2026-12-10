@@ -24,6 +24,30 @@
           "value": "这条猜想刻画生成级数在模 2 化简后所有非零系数的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero lies outside the sequence domain. Index one is included with exponent zero and has coefficient one. The signed integer coefficient at index two is allowed.",
+        "correspondence": {
+          "conclusion": "For every natural number n with 1 ≤ n, Lean states both directions between Odd (coeff n A) and the existence of a natural number k with n = 2 ^ k.",
+          "correspondence": "The normalized functional equation characterizes the same series that the source describes by compositional reversion. The fixed generating_equation and generating_unique declarations establish existence and uniqueness within PowerSeries ℤ.",
+          "definitions": "FORMULA introduces A as the ordinary generating series of a(n). Its signed integer coefficients are represented by PowerSeries ℤ, and the coefficient notation [x^n]A(x) is represented by coeff n A.",
+          "hypotheses": "The series starts with x, which fixes its constant coefficient to zero and its linear coefficient to one. The equality in FORMULA (5) is used after clearing its factor of one half.",
+          "reviewer": "site-review-QDgZrzK76okCC2nPfQTsZ1VpD6FS25RPphSELq7t5dY",
+          "scope": "One conjecture is recorded for A389540. The related-sequence comments, reversion identities, example values and cross-references describe the object or point to other sequences.",
+          "source_statement": "OEIS A389540, COMMENTS paragraph two, asks whether a(n) is odd if and only if n is a power of two with nonnegative integer exponent. OFFSET and the generating-function definition set the starting index at one."
+        },
+        "dependencies": "The target uses Mathlib power-series coefficients and substitution, and integer oddness. The separately prepared proof uses the fixed generating_unique and hanna_conjecture declarations to connect the target to the established result.",
+        "domains": "The power series is formal with coefficients in ℤ. The coefficient index ranges over ℕ subject to 1 ≤ n, and the exponent ranges over ℕ with zero allowed.",
+        "evidence": {
+          "audit_sha256": "bb31955bb9081cc5f197b496850d6631d00cd0bc8bb9927805e6cb941db2d4f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a422cee944415c8cff34e28013ed778b1dcdd2929d29474ce8d215b45f7bcbf"
+        },
+        "nonvacuity": "The source specifies the series by reversion. The fixed upstream theorem generating_equation exhibits an integral series satisfying the two normalization equalities and the functional equation.",
+        "preparer": "site-publication-c4cdeeeae3fa4389c30dd639f2ad9dee1a8241ea",
+        "reviewer": "site-review-QDgZrzK76okCC2nPfQTsZ1VpD6FS25RPphSELq7t5dY",
+        "source_sha256": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62",
+        "target_digest": "1e9f489dc3974492305d4b12e81ce7b04fad4593db3d3e19c08f02e65fda58a0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c4cdeeeae3fa4389c30dd639f2ad9dee1a8241ea",
         "sha256": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e9f489dc3974492305d4b12e81ce7b04fad4593db3d3e19c08f02e65fda58a0"
     }
   }
