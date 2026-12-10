@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $a(n)=[x^n]A(x)$",
+      "id": "coefficient-extraction",
+      "lean_fragment": "coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(x)\\in\\mathbb{Z}[[x]]$ be the formal power series",
+      "id": "integer-formal-series",
+      "lean_fragment": "∀ (A : PowerSeries ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(0)=0$",
+      "id": "zero-constant",
+      "lean_fragment": "constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[x]A(x)=1$",
+      "id": "unit-linear-coefficient",
+      "lean_fragment": "coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2A(x)^2=A\\bigl(2x-2A(x)\\bigr).",
+      "id": "normalized-equation",
+      "lean_fragment": "2 • A ^ 2 = A.subst (2 • X - 2 • A) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the coefficient $a(n)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$",
+      "id": "parity-iff",
+      "lean_fragment": "(Odd (coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c4cdeeeae3fa4389c30dd639f2ad9dee1a8241ea",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target quantifies over normalized integer formal power series satisfying the stated substitution equation, then states the parity equivalence at every positive index. The fixed upstream existence and uniqueness declarations identify that series with the sequence used by the parity theorem.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A389540, COMMENTS paragraph two. The AUTHOR field dates the entry to 16 November 2025. The formal solution is credited separately to the fixed TrureTuring development.",
+      "motivation": "The conjecture specifies the support of Hanna’s integer generating series modulo two. It asks whether the odd coefficients occur exactly at powers of two in the index set {1, 2, 4, 8, …}, including 2 to exponent zero.",
+      "statement": "For the generating series $A(x)$ specified below, let $a(n)=[x^n]A(x)$. Is it true that for every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$?",
+      "title": "Hanna’s parity conjecture for OEIS A389540"
+    },
+    "zh": {
+      "contribution": "Lean 对满足归一化与代换方程的整系数形式幂级数量化，并对每个正整数下标写出奇偶性双向等价。固定的上游存在性与唯一性声明将该归一化级数同奇偶性定理中的数列对应起来。",
+      "credit": "OEIS A389540 的 COMMENTS 第二段记载这条猜想，条目署名 Paul D. Hanna。AUTHOR 所列 2025 年 11 月 16 日是条目日期。形式化解答另归功于固定版本的 TrureTuring。",
+      "motivation": "这条猜想刻画 Hanna 的整系数生成级数模二约化后非零系数的全部下标，询问正整数下标中的奇系数是否恰好出现在 1、2、4、8 等二的幂处。",
+      "statement": "对下文给出的生成级数 $A(x)$，令 $a(n)=[x^n]A(x)$。对每个正整数 $n$，$a(n)$ 是奇数是否当且仅当 $n=2^k$ 对某个整数 $k\\ge 0$ 成立？",
+      "title": "Hanna 关于 OEIS A389540 系数奇偶性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121106-42FC-hanna-a389540-parity",
+  "review_scope": {
+    "boundary_cases": "Index zero lies outside the sequence domain. Index one is included with exponent zero and has coefficient one. The signed integer coefficient at index two is allowed.",
+    "correspondence": {
+      "conclusion": "For every natural number n with 1 ≤ n, Lean states both directions between Odd (coeff n A) and the existence of a natural number k with n = 2 ^ k.",
+      "correspondence": "The normalized functional equation characterizes the same series that the source describes by compositional reversion. The fixed generating_equation and generating_unique declarations establish existence and uniqueness within PowerSeries ℤ.",
+      "definitions": "FORMULA introduces A as the ordinary generating series of a(n). Its signed integer coefficients are represented by PowerSeries ℤ, and the coefficient notation [x^n]A(x) is represented by coeff n A.",
+      "hypotheses": "The series starts with x, which fixes its constant coefficient to zero and its linear coefficient to one. The equality in FORMULA (5) is used after clearing its factor of one half.",
+      "reviewer": "site-review-QDgZrzK76okCC2nPfQTsZ1VpD6FS25RPphSELq7t5dY",
+      "scope": "One conjecture is recorded for A389540. The related-sequence comments, reversion identities, example values and cross-references describe the object or point to other sequences.",
+      "source_statement": "OEIS A389540, COMMENTS paragraph two, asks whether a(n) is odd if and only if n is a power of two with nonnegative integer exponent. OFFSET and the generating-function definition set the starting index at one."
+    },
+    "dependencies": "The target uses Mathlib power-series coefficients and substitution, and integer oddness. The separately prepared proof uses the fixed generating_unique and hanna_conjecture declarations to connect the target to the established result.",
+    "domains": "The power series is formal with coefficients in ℤ. The coefficient index ranges over ℕ subject to 1 ≤ n, and the exponent ranges over ℕ with zero allowed.",
+    "nonvacuity": "The source specifies the series by reversion. The fixed upstream theorem generating_equation exhibits an integral series satisfying the two normalization equalities and the functional equation.",
+    "preparer": "site-publication-c4cdeeeae3fa4389c30dd639f2ad9dee1a8241ea",
+    "reviewer": "site-review-QDgZrzK76okCC2nPfQTsZ1VpD6FS25RPphSELq7t5dY",
+    "source_sha256": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62",
+    "target_digest": "1e9f489dc3974492305d4b12e81ce7b04fad4593db3d3e19c08f02e65fda58a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A389540, COMMENTS, second paragraph, “Conjecture: a(n) is odd iff n = 2^k for k >= 0.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for the conjecture in OEIS A389540. TrureTuring’s fixed Lean development identifies the normalized integer series and proves the parity equivalence at every positive index.",
+    "revision": "c4cdeeeae3fa4389c30dd639f2ad9dee1a8241ea",
+    "sha256": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62"
+  },
+  "source_digest": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62",
+  "sources": {
+    "README.md": {
+      "sha256": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Expand\nimport Mathlib.FieldTheory.Finite.Basic\n\nopen PowerSeries\n\n/-- Odd coefficients of the normalized generating series of OEIS A389540. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    2 • A ^ 2 = A.subst (2 • X - 2 • A) →\n    ∀ (n : ℕ), 1 ≤ n →\n      (Odd (coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "1e9f489dc3974492305d4b12e81ce7b04fad4593db3d3e19c08f02e65fda58a0"
+  },
+  "target_id": "proposition"
+}
