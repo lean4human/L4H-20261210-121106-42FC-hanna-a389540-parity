@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the extraction is coeff 1 A, so the target’s linear normalization supplies the value one.",
+      "clause": "coefficient-extraction",
+      "conclusion": "The integer whose oddness is asserted is exactly the coefficient at index n in the stated generating series.",
+      "definitions": "FORMULA expands A as the ordinary generating function of a(n), and the PARI example reads its coefficient with polcoef.",
+      "dependencies": "The target uses Mathlib’s coefficient operator, while the proof uses coeff_mk on the fixed upstream generatingSeries.",
+      "hypotheses": "The coefficients are taken from the same series A that satisfies the ring, normalization and functional-equation hypotheses.",
+      "nonvacuity": "The example supplies actual coefficients starting at one, and generatingSeries is an explicit formal series upstream.",
+      "quantifiers": "The coefficient operation uses the same index n that is bound in the parity statement for every positive index.",
+      "scope_and_credit": "This row records the definition of the sequence in Hanna’s OEIS entry to fix the object of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The series has a coefficient at zero, while the separate index guard limits the parity statement to positive indices.",
+      "clause": "integer-formal-series",
+      "conclusion": "The conclusion applies to coefficients of the normalized source series because generating_unique identifies any A satisfying those restrictions.",
+      "definitions": "PowerSeries ℤ represents formal series over the signed integers, consistent with the inverse description and the listed terms.",
+      "dependencies": "The upstream generatingSeries is built as PowerSeries.mk a with a taking signed integer values, and generating_unique uses the same ring.",
+      "hypotheses": "The constant term, linear term and equation restrict the series quantifier to a single normalized series.",
+      "nonvacuity": "The reversion series has linear term one and integral coefficients. The upstream generating_equation supplies an integral witness.",
+      "quantifiers": "Lean binds every integral formal power series A and restricts it by the three hypotheses that characterize the source series.",
+      "scope_and_credit": "The source uses a particular series and Lean captures that series by its characterizing hypotheses over the integral ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is used for normalization and lies outside the positive-index conclusion of the conjecture.",
+      "clause": "zero-constant",
+      "conclusion": "The condition is an antecedent of the parity equivalence and fixes the normalized formal series under consideration.",
+      "definitions": "Evaluation at zero for a formal series here is its constant coefficient, written constantCoeff A in Lean.",
+      "dependencies": "With constant coefficient zero, 2X minus 2A also has zero constant coefficient, so formal substitution is defined.",
+      "hypotheses": "The source sum starts at n = 1 and its displayed expansion starts with x, so the constant coefficient vanishes.",
+      "nonvacuity": "The fixed generating_equation declaration gives constant coefficient zero for the explicitly constructed series.",
+      "quantifiers": "The constant-coefficient equality applies to each A bound at the start of the implication chain.",
+      "scope_and_credit": "The condition is taken from Hanna’s generating-series description on FORMULA line 243 and EXAMPLE line 289.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the matching power of two is 2^0, which the natural-number exponent binder admits.",
+      "clause": "unit-linear-coefficient",
+      "conclusion": "The value one is a hypothesis on A and also gives the odd coefficient required by the parity equivalence at index one.",
+      "definitions": "The expression [x]A(x) denotes the coefficient of x to exponent one and translates to coeff 1 A.",
+      "dependencies": "The unit linear coefficient and zero constant coefficient support compositional inversion in the fixed normalization theorem.",
+      "hypotheses": "EXAMPLE begins A(x) = x - x^2, so its linear coefficient is exactly the integer one.",
+      "nonvacuity": "The fixed explicit generatingSeries has linear coefficient one by the second conjunct of generating_equation.",
+      "quantifiers": "The linear-coefficient equality restricts every A in the target before the positive-index parity conclusion.",
+      "scope_and_credit": "This normalization is read directly from Hanna’s listed expansion and is shared by the fixed TrureTuring series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument 2X minus 2A has constant term zero by normalization, which suffices to define formal substitution.",
+      "clause": "normalized-equation",
+      "conclusion": "This condition is an antecedent identifying the generating series, and the positive-index equivalence is the conclusion.",
+      "definitions": "The Lean scalar action by two is coefficientwise multiplication by two, and A.subst takes 2X minus 2A as its input.",
+      "dependencies": "The fixed generating_unique signature uses this same cleared equation together with the two coefficient equalities.",
+      "hypotheses": "FORMULA (5) gives A(x)^2 = A(2x - 2A(x))/2. EXAMPLE line 299 explicitly gives the cleared equation used here.",
+      "nonvacuity": "The generating_equation theorem supplies a normalized integral series satisfying this exact power-series equality.",
+      "quantifiers": "The generating equation is a single equality of formal power series imposed on the universally quantified A.",
+      "scope_and_credit": "Hanna’s FORMULA (5) supplies the defining identity. The fixed upstream theorem justifies the unique-solution encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the guard holds, and n = 0 is excluded in agreement with the OEIS OFFSET.",
+      "clause": "positive-index",
+      "conclusion": "The equivalence is asserted for all positive indices of the series, including arbitrarily large indices.",
+      "definitions": "OFFSET starts with one, and the summation begins at n = 1. Both identify the domain of the term index.",
+      "dependencies": "The proof passes the guard directly as hn to the fixed upstream hanna_conjecture declaration.",
+      "hypotheses": "The guard 1 ≤ n serves as the only hypothesis about n and places neither an upper bound nor a parity restriction on n.",
+      "nonvacuity": "There are positive indices beginning with one and an integral normalized series by generating_equation.",
+      "quantifiers": "The source question ranges over all terms of the sequence starting at one, which Lean expresses as all natural n with 1 ≤ n.",
+      "scope_and_credit": "The original index domain is established by Hanna’s OFFSET and FORMULA introduction for A389540.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero gives index one and hence coefficient one. The signed coefficient minus one at index two is also odd.",
+      "clause": "parity-iff",
+      "conclusion": "The biconditional keeps both implications. Oddness forces a power-of-two index, and a power-of-two index forces oddness.",
+      "definitions": "Odd is applied to the signed integer coefficient. The power 2 ^ k on the other side is a natural-number index.",
+      "dependencies": "The fixed hanna_conjecture has exactly this equivalence for a n, after generating_unique and coefficient extraction identify a n.",
+      "hypotheses": "The parity claim applies given the three series conditions and 1 ≤ n, as required to refer to the normalized sequence.",
+      "nonvacuity": "The source expansion supplies an instance at index one, and the fixed generating_equation ensures the universal implication has a witness.",
+      "quantifiers": "For each permitted n the Lean statement has an existential k over the naturals, exactly the nonnegative integers in the source.",
+      "scope_and_credit": "Hanna’s conjecture supplies the full equivalence at COMMENTS line 202. TrureTuring supplies its positive formal proof separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a422cee944415c8cff34e28013ed778b1dcdd2929d29474ce8d215b45f7bcbf",
+  "repository": "lean4human/L4H-20261210-121106-42FC-hanna-a389540-parity",
+  "reviewer_operation": "site-review-QDgZrzK76okCC2nPfQTsZ1VpD6FS25RPphSELq7t5dY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second COMMENTS paragraph is the sole conjectural assertion in the fixed A389540 entry. The review accounts for the coefficient definition at FORMULA line 243, OFFSET at line 184, the normalization at EXAMPLE line 289, and the equation at FORMULA (5), line 253. The reversion identities at lines 245, 247 and 267 describe the same series. The other COMMENTS paragraph, remaining identities, examples, code and cross-references supply descriptions and related sequences. The target preserves both implications, all positive indices and the exponent-zero case. Hanna receives source credit, and the fixed TrureTuring proof has distinct solution credit.",
+  "source_digest": "fec366d99aabb6b5df9e89d31f5bc26c8b727035e63bd5e88544f634df884a62",
+  "target_id": "proposition"
+}
